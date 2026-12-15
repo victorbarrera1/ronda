@@ -47,7 +47,8 @@ jobs:
         if: hashFiles('issue.md') != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh issue create --title "ronda: new problems on $(date -u +%F)" --body-file issue.md
+        run: |
+          gh issue create --title "ronda: new problems on $(date -u +%F)" --body-file issue.md
 
       - name: Keep the dashboard as a download
         uses: actions/upload-artifact@v4
