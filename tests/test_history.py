@@ -29,6 +29,12 @@ def test_save_and_load_in_order(tmp_path):
     assert load_all(tmp_path / "nothing") == []
 
 
+def test_runs_in_the_same_second_keep_their_order(tmp_path):
+    for n in range(12):
+        save(snap("2026-12-14T10:00:00Z", a=[f(f"run{n}")]), tmp_path)
+    assert [s.sites[0].findings[0].id for s in load_all(tmp_path)] == [f"run{n}" for n in range(12)]
+
+
 def test_diff_new_resolved_and_worse():
     old = snap("1", shop=[f("a"), f("b"), f("c", Severity.LOW)], blog=[])
     new = snap("2", shop=[f("b"), f("c", Severity.HIGH), f("d", Severity.CRITICAL)], blog=[], fresh=[f("z")])

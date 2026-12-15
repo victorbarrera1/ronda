@@ -25,8 +25,13 @@ def save(snapshot: Snapshot, folder: Path) -> Path:
 def load_all(folder: Path) -> list[Snapshot]:
     if not folder.exists():
         return []
-    snaps = [Snapshot.from_dict(json.loads(p.read_text(encoding="utf-8"))) for p in folder.glob("*.json")]
-    return sorted(snaps, key=lambda s: s.taken_at)
+    loaded = []
+    for path in folder.glob("*.json"):
+        snap = Snapshot.from_dict(json.loads(path.read_text(encoding="utf-8")))
+        _, _, n = path.stem.partition("-")
+        loaded.append((snap.taken_at, int(n) if n.isdigit() else 1, snap))
+    # Two runs in the same second share a timestamp: the -2, -3... suffix keeps their order.
+    return [snap for _, _, snap in sorted(loaded, key=lambda item: item[:2])]
 
 
 @dataclass
