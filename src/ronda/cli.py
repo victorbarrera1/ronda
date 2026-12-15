@@ -34,9 +34,8 @@ class Out:
 
     def __init__(self, stream=None):
         self.stream = stream or sys.stdout
-        self.color = (
-            hasattr(self.stream, "isatty") and self.stream.isatty() and not os.environ.get("NO_COLOR")
-        )
+        tty = hasattr(self.stream, "isatty") and self.stream.isatty()
+        self.color = not os.environ.get("NO_COLOR") and (tty or bool(os.environ.get("FORCE_COLOR")))
 
     def paint(self, text: str, code: str) -> str:
         return f"\033[{code}m{text}\033[0m" if self.color else text
