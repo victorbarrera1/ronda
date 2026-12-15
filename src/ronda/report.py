@@ -51,8 +51,6 @@ LABELS = {
         "ronda checked that the text only uses these {n} findings.",
         "by_model": "Written by the model {model}.",
         "by_template": "Written from ronda's built-in wording.",
-        "summary": "{n} things need attention on {site}: {urgent} urgent and {rest} more.",
-        "summary_clean": "{site} passed every check in this round.",
         "categories": {
             "https": "HTTPS",
             "tls": "Security certificate",
@@ -82,8 +80,6 @@ LABELS = {
         "{source} ronda verificó que el texto solo usa estos {n} hallazgos.",
         "by_model": "Redactado por el modelo {model}.",
         "by_template": "Redactado con los textos incluidos en ronda.",
-        "summary": "{site} tiene {n} puntos que necesitan atención: {urgent} urgentes y {rest} más.",
-        "summary_clean": "{site} pasó todos los chequeos de esta ronda.",
         "categories": {
             "https": "HTTPS",
             "tls": "Certificado de seguridad",
@@ -163,8 +159,37 @@ def _reportable(site: SiteResult) -> list[Finding]:
     return [f for f in site.sorted_findings() if f.severity >= Severity.LOW]
 
 
+def summary_line(site: str, n: int, urgent: int, lang: str = "en") -> str:
+    """One opening sentence with the right singular and plural forms."""
+    rest = n - urgent
+    if lang == "es":
+        if n == 0:
+            return f"{site} pasó todos los chequeos de esta ronda."
+        head = (
+            f"{site} tiene 1 punto que necesita atención"
+            if n == 1
+            else (f"{site} tiene {n} puntos que necesitan atención")
+        )
+        if n == 1:
+            return head + (" y es urgente." if urgent else ".")
+        if urgent == 0:
+            return head + ", ninguno urgente."
+        if rest == 0:
+            return head + " y todos son urgentes."
+        return head + f": {urgent} {'urgente' if urgent == 1 else 'urgentes'} y {rest} más."
+    if n == 0:
+        return f"{site} passed every check in this round."
+    head = f"1 thing needs attention on {site}" if n == 1 else f"{n} things need attention on {site}"
+    if n == 1:
+        return head + (" and it is urgent." if urgent else ".")
+    if urgent == 0:
+        return head + ", none of them urgent."
+    if rest == 0:
+        return head + ", all of them urgent."
+    return head + f": {urgent} urgent and {rest} more."
+
+
 def template_data(site: SiteResult, lang: str = "en") -> dict[str, Any]:
-    labels = LABELS.get(lang, LABELS["en"])
     items = []
     for f in site.sorted_findings():
         title, why, what, who = wording(f, lang)
@@ -173,12 +198,7 @@ def template_data(site: SiteResult, lang: str = "en") -> dict[str, Any]:
         )
     findings = _reportable(site)
     urgent = sum(1 for f in findings if f.severity >= Severity.HIGH)
-    if findings:
-        summary = labels["summary"].format(
-            n=len(findings), site=site.name, urgent=urgent, rest=len(findings) - urgent
-        )
-    else:
-        summary = labels["summary_clean"].format(site=site.name)
+    summary = summary_line(site.name, len(findings), urgent, lang)
     return {"summary": summary, "items": items}
 
 
