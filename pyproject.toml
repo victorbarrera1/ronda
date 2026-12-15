@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ronda"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Weekly security rounds for every website you ship: TLS, headers, exposed files and email spoofing, a static dashboard with history, and client reports an AI can only write from proven findings."
 readme = "README.md"
 requires-python = ">=3.10"
