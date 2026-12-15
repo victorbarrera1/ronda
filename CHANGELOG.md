@@ -4,6 +4,8 @@ All notable changes to ronda are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
 ### Added
 
 - Passive checks: HTTPS and the redirect from HTTP, certificate expiry and trust, TLS version, security headers, version leaks, cookie flags.
@@ -20,4 +22,5 @@ All notable changes to ronda are documented here. The format follows [Keep a Cha
 - Local lab with three client sites and two weeks of changes, used by CI and by the demo GIF.
 - CI on Python 3.10 to 3.14 on Linux, plus macOS and Windows.
 
-[Unreleased]: https://github.com/victorbarrera1/ronda/commits/develop
+[Unreleased]: https://github.com/victorbarrera1/ronda/compare/v0.1.0...develop
+[0.1.0]: https://github.com/victorbarrera1/ronda/releases/tag/v0.1.0
