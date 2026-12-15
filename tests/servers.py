@@ -102,6 +102,13 @@ def make_ca(folder: Path, cn: str = "ronda test CA") -> CA:
     return CA(folder, key, cert)
 
 
+class _QuietServer(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def handle_error(self, request, client_address) -> None:
+        pass  # clients that stop reading early (bounded bodies) are expected
+
+
 @dataclass
 class Site:
     """A fake website: a table of routes, served over HTTPS or plain HTTP."""
@@ -141,7 +148,7 @@ class Site:
                     return
                 super().send_header(keyword, value)
 
-        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.server = _QuietServer(("127.0.0.1", 0), Handler)
         if cert:
             ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
             ctx.load_cert_chain(*cert)
