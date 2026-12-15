@@ -1,6 +1,7 @@
 {
   "panaderia-lucia.example": {
-    "MX": ["10 mail.panaderia-lucia.example."]
+    "MX": ["10 mail.panaderia-lucia.example."],
+    "TXT": ["v=spf1 include:_spf.mail.example ~all"]
   },
   "clinica-sonrisa.example": {
     "MX": ["10 mx.clinica-sonrisa.example."],
