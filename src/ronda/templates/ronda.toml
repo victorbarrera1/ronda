@@ -1,0 +1,30 @@
+# ronda configuration: the sites you look after.
+# Only list sites you own or have written permission to test.
+
+[settings]
+title = "Security rounds"
+lang = "en"            # "en" or "es" for client reports
+timeout = 10           # seconds per request
+history = ".ronda/history"
+reports = ".ronda/reports"
+output = "site"        # where the HTML dashboard is written
+
+[[site]]
+name = "Example"
+url = "https://example.com"
+client = "Example Inc."
+# domain = "example.com"        # domain checked for SPF/DMARC/CAA (defaults to the URL host)
+# checks = ["https", "tls", "headers", "cookies", "exposure", "email"]
+
+# [[site]]
+# name = "Client shop"
+# url = "https://shop.example.org"
+# client = "Client name"
+
+# Optional: let an OpenAI-compatible model write the client report.
+# Its text is checked against the findings and replaced by a template if it adds anything new.
+# Works with OpenAI, OpenRouter, a local Ollama (http://localhost:11434/v1) and others.
+# [llm]
+# base_url = "https://api.openai.com/v1"
+# model = "gpt-4o-mini"
+# api_key_env = "OPENAI_API_KEY"

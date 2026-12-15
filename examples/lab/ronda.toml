@@ -1,0 +1,30 @@
+# The lab: three fake client sites on your own machine. See lab.py.
+
+[settings]
+title = "Agency client sites (lab)"
+lang = "en"
+timeout = 5
+
+[[site]]
+name = "Panaderia Lucia"
+client = "Lucia's bakery"
+url = "https://localhost:8441"
+http_url = "http://localhost:8081"
+domain = "panaderia-lucia.example"
+ca_file = "certs/ca.pem"
+
+[[site]]
+name = "Clinica Sonrisa"
+client = "Sonrisa dental clinic"
+url = "https://localhost:8442"
+http_url = "http://localhost:8082"
+domain = "clinica-sonrisa.example"
+ca_file = "certs/ca.pem"
+
+[[site]]
+name = "Estudio Norte"
+client = "Estudio Norte architects"
+url = "https://localhost:8443"
+http_url = "http://localhost:8083"
+domain = "estudio-norte.example"
+ca_file = "certs/ca.pem"
