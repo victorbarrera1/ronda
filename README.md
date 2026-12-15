@@ -62,7 +62,8 @@ ronda run --explain             # check every site, keep history, write reports 
 The lab starts three fake client sites on your machine, with their own certificate authority and DNS answers from a file:
 
 ```bash
-pip install "ronda @ git+https://github.com/victorbarrera1/ronda@v0.1.0" cryptography
+git clone https://github.com/victorbarrera1/ronda && cd ronda
+pip install . cryptography
 python examples/lab/lab.py demo
 ```
 
