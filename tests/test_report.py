@@ -250,3 +250,21 @@ def test_render_groups_and_orders_items():
     data["items"].reverse()
     md = render(SITE, data, "model:m")
     assert md.index("Your passwords file") < md.index("The padlock") < md.index("Fake emails")
+
+
+def test_summary_line_singular_and_plural():
+    from ronda.report import summary_line
+
+    assert summary_line("Shop", 0, 0) == "Shop passed every check in this round."
+    assert summary_line("Shop", 1, 1) == "1 thing needs attention on Shop and it is urgent."
+    assert summary_line("Shop", 3, 0) == "3 things need attention on Shop, none of them urgent."
+    assert summary_line("Shop", 4, 1) == "4 things need attention on Shop: 1 urgent and 3 more."
+    assert summary_line("Tienda", 1, 0, "es") == "Tienda tiene 1 punto que necesita atención."
+    assert (
+        summary_line("Tienda", 5, 1, "es")
+        == "Tienda tiene 5 puntos que necesitan atención: 1 urgente y 4 más."
+    )
+    assert (
+        summary_line("Tienda", 2, 2, "es")
+        == "Tienda tiene 2 puntos que necesitan atención y todos son urgentes."
+    )
