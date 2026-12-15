@@ -1,0 +1,20 @@
+{
+  "panaderia-lucia.example": {
+    "MX": ["10 mail.panaderia-lucia.example."]
+  },
+  "clinica-sonrisa.example": {
+    "MX": ["10 mx.clinica-sonrisa.example."],
+    "TXT": ["v=spf1 include:_spf.mail.example ~all"],
+    "CAA": ["0 issue \"letsencrypt.org\""]
+  },
+  "_dmarc.clinica-sonrisa.example": {
+    "TXT": ["v=DMARC1; p=none; rua=mailto:dmarc@clinica-sonrisa.example"]
+  },
+  "estudio-norte.example": {
+    "TXT": ["v=spf1 -all"],
+    "CAA": ["0 issue \"letsencrypt.org\""]
+  },
+  "_dmarc.estudio-norte.example": {
+    "TXT": ["v=DMARC1; p=reject"]
+  }
+}
