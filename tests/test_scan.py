@@ -66,6 +66,7 @@ def test_unreachable_site_is_marked(serve):
     site.stop()
     result = scan_site(Target("Down", f"https://localhost:{port}", "http://localhost:1"), timeout=2)
     assert result.error == "unreachable over HTTPS"
+    assert result.facts["checked"] == ["https"]  # no resolver, so no email check either
     assert [f.id for f in result.findings] == ["https.unreachable"]
 
 

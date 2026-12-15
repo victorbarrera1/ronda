@@ -39,7 +39,11 @@ def scan_site(
     now = now or utc_now()
     ctx = Context(probe=Probe(target, timeout=timeout), resolver=resolver, now=now)
     findings: list[Finding] = []
+    checked: list[str] = []
     for name in target.checks:
+        if name == "email" and resolver is None:
+            continue
+        checked.append(name)
         try:
             findings.extend(CHECKS[name](ctx))
         except Exception as exc:  # a broken check must not hide the others
@@ -57,6 +61,8 @@ def scan_site(
     error = None
     if any(f.id == "https.unreachable" for f in findings):
         error = "unreachable over HTTPS"
+        checked = [c for c in checked if c in ("https", "email")]
+    ctx.facts["checked"] = checked
     return SiteResult(
         name=target.name,
         url=target.url,
