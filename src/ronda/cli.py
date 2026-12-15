@@ -34,15 +34,22 @@ class Out:
 
     def __init__(self, stream=None):
         self.stream = stream or sys.stdout
-        self.color = (
-            hasattr(self.stream, "isatty") and self.stream.isatty() and not os.environ.get("NO_COLOR")
-        )
+        tty = hasattr(self.stream, "isatty") and self.stream.isatty()
+        self.color = not os.environ.get("NO_COLOR") and (tty or bool(os.environ.get("FORCE_COLOR")))
 
     def paint(self, text: str, code: str) -> str:
         return f"\033[{code}m{text}\033[0m" if self.color else text
 
     def __call__(self, text: str = "") -> None:
         print(text, file=self.stream)
+
+
+def shown(path: Path) -> str:
+    """A path relative to the current folder when it is inside it, so output stays short."""
+    try:
+        return str(Path(path).resolve().relative_to(Path.cwd().resolve()))
+    except ValueError:
+        return str(path)
 
 
 def _resolver(dns_file: str | None, enabled: bool = True):
@@ -221,7 +228,7 @@ def cmd_run(args, out: Out) -> int:
             fh.write(summary_markdown(snapshot, changes))
 
     index = dashboard.write(config.output, history.load_all(config.history), _reports(config), config.title)
-    out(f"Dashboard: {index}")
+    out(f"Dashboard: {shown(index)}")
     return 1 if _failed(snapshot, args.fail_on) else 0
 
 
@@ -233,7 +240,7 @@ def _write_reports(config, snapshot: Snapshot, out: Out) -> None:
         path = config.reports / f"{site.slug}.md"
         path.write_text(result.markdown, encoding="utf-8")
         note = f" after {len(result.rejected)} rejected answer(s)" if result.rejected else ""
-        out(f"Report for {site.name}: {path} ({result.source}{note})")
+        out(f"Report for {site.name}: {shown(path)} ({result.source}{note})")
     out()
 
 
@@ -253,7 +260,7 @@ def _latest(config) -> list[Snapshot]:
 def cmd_dashboard(args, out: Out) -> int:
     config = load(args.config)
     index = dashboard.write(config.output, _latest(config), _reports(config), config.title)
-    out(f"Dashboard: {index}")
+    out(f"Dashboard: {shown(index)}")
     return 0
 
 
