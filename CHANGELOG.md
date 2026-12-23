@@ -4,6 +4,10 @@ All notable changes to ronda are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Fixed
+
+- Lab demo: `lab.py demo --dir <relative path>` no longer nests the folder inside itself, which left the sites without a trusted certificate.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added
