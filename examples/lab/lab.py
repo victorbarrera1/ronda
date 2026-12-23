@@ -274,7 +274,8 @@ def cmd_demo(args) -> int:
     """Run two weekly rounds against the lab in a scratch copy, the way the GitHub Action would."""
     from ronda.cli import main
 
-    work = Path(args.dir) if args.dir else Path(tempfile.mkdtemp(prefix="ronda-lab-"))
+    # Absolute path: the demo changes into this folder, so a relative --dir would nest itself.
+    work = (Path(args.dir) if args.dir else Path(tempfile.mkdtemp(prefix="ronda-lab-"))).resolve()
     work.mkdir(parents=True, exist_ok=True)
     for name in ("ronda.toml", "dns.json"):
         shutil.copy(HERE / name, work / name)
